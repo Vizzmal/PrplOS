@@ -1437,16 +1437,16 @@ SECTION "CDRouter Multiport Add-On" {
                 SECTION "WAN Interface" {
 
                     # testvar wanInterface                     eth2
-                     testvar wanMode                          DHCP
-                    # testvar wanIspIp                         202.254.2.1
-                    # testvar wanIspAssignIp                   202.254.2.2
-                    # testvar wanIspMask                       255.255.255.0
+                      testvar wanMode                          static
+                      testvar wanIspIp                         10.0.0.1
+                      testvar wanIspAssignIp                   10.0.0.2
+                      testvar wanIspMask                       255.255.255.0
                     # testvar wanDomainName                    qacafe.com
                     # testvar forwardingMode                   route
                     # testvar wanDutMac                        none
                     # testvar wanDutClientID                   01000000000001
                     # testvar wanAuthenticator                 no
-                    # testvar wanNatIp                         202.254.2.2
+                      testvar wanNatIp                         10.0.0.1
                     # testvar wanIspNextIp                     202.254.2.3
                     # testvar wanAlwaysOn                      yes
 
@@ -1536,7 +1536,7 @@ SECTION "CDRouter Multiport Add-On" {
                 SECTION "WAN Static Routes" {
 
                      testvar staticRouteWanNetwork1           7.1.1.0/255.255.255.0
-                     testvar staticRouteWanNextHop1           80.81.82.83
+                     testvar staticRouteWanNextHop1           10.0.0.1
 
                 }
 
