@@ -4235,6 +4235,8 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.WiFi.Radio.{i}.dbgRADFile                                                                     proto::wld
   Device.WiFi.Radio.{i}.debug()                                                                        proto::wld
   Device.WiFi.Radio.{i}.edit()                                                                         proto::wld
+  Device.WiFi.Radio.{i}.getApplicableChannelBandwidthsPerChannel()                                     proto::wld
+  Device.WiFi.Radio.{i}.getApplicableChannelBandwidthsPerChannel() input:channel
   Device.WiFi.Radio.{i}.getChanSurveyReport()                                                          proto::wld
   Device.WiFi.Radio.{i}.getCurrentTransmitPowerdBm()                                                   proto::wld
   Device.WiFi.Radio.{i}.getEHTOperations()                                                             proto::wld
@@ -9185,6 +9187,8 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.WiFi.Radio.{i}.dbgRADFile                                                                     proto::wld
   Device.WiFi.Radio.{i}.debug()                                                                        proto::wld
   Device.WiFi.Radio.{i}.edit()                                                                         proto::wld
+  Device.WiFi.Radio.{i}.getApplicableChannelBandwidthsPerChannel()                                     proto::wld
+  Device.WiFi.Radio.{i}.getApplicableChannelBandwidthsPerChannel() input:channel
   Device.WiFi.Radio.{i}.getChanSurveyReport()                                                          proto::wld
   Device.WiFi.Radio.{i}.getCurrentTransmitPowerdBm()                                                   proto::wld
   Device.WiFi.Radio.{i}.getEHTOperations()                                                             proto::wld
