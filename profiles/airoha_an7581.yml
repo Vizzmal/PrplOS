@@ -1,0 +1,17 @@
+---
+profiles:
+  - nokia_valyrian
+target: airoha
+subtarget: an7581
+external_target: True
+description: Build image for Airoha / Nokia Valyrian board
+feeds:
+  - name: feed_airoha
+    uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-airoha
+    revision: main@d18265c86dbf4a39199b7b106fa3ac0d6b67ef2a
+
+packages:
+  - airoha
+
+diffconfig: |
+  CONFIG_TARGET_INITRAMFS_COMPRESSION_LZMA=y
