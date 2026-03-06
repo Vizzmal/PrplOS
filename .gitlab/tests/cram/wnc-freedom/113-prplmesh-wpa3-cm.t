@@ -47,10 +47,16 @@ Configure controller for NBAPI configuration:
 
   $ R logger -t cram "Stop prplmesh"
 
-  $ R "( /etc/init.d/prplmesh  2>&1 > /dev/null stop ; sleep 2 )"  2>&1 > /dev/null
+  $ R "ba-cli -l X_PRPLWARE-COM_ProcessManager.PrplMesh.Enable=0" | tr -d '\n'
+  0 (no-eol)
+
+  $ sleep 2
   $ R "sed -i 's/use_dataelements_vap_configs=0/use_dataelements_vap_configs=1/g' /opt/prplmesh/config/beerocks_controller.conf"
   $ R logger -t cram "Restart prplmesh"
-  $ R "( /etc/init.d/prplmesh gateway_mode ; sleep 2 ) > /tmp/prplmesh-gw-mode.log 2>&1 ; logger -t prplmesh-gateway-mode < /tmp/prplmesh-gw-mode.log"
+  $ R "ba-cli X_PRPLWARE-COM_ProcessManager.PrplMesh.ManagementMode=Multi-AP-Controller-and-Agent"  > /dev/null
+  $ R "ba-cli -l X_PRPLWARE-COM_ProcessManager.PrplMesh.Enable=1" | tr -d '\n'
+  1 (no-eol)
+
   $ R "amx_wait_for X_PRPLWARE-COM_WiFiController.Network.Device.1"
 
   $ sleep 10
@@ -92,7 +98,7 @@ Create one instances of Network.AccessPoint with WPA3-Personal enabled and push 
 
   $ R logger -t cram "Create instances of Network.AccessPoint and push them to the agent"
 
-  $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPoint+(Band2_4G=1,Band5GH=1,Band5GL=1,Band6G=1,MultiApMode=\"Fronthaul+Backhaul\",SSID=\"SSID_WPA3CM\",Security.ModeEnabled=\"WPA3-Personal\",Security.KeyPassphrase=\"password\",Enable=1)\"" | tail -n +2 | sed '/^$/d'
+  $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPoint+(Band2_4G=1,Band5GH=1,Band5GL=1,Band6G=1,MultiApMode=\"Fronthaul+Backhaul\",X_PRPLWARE_VapType=\"home\",SSID=\"SSID_WPA3CM\",Security.ModeEnabled=\"WPA3-Personal\",Security.KeyPassphrase=\"password\",Enable=1)\"" | tail -n +2 | sed '/^$/d'
   X_PRPLWARE-COM_WiFiController.Network.AccessPoint.* (re)
 
   $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit()\"" | tail -n +2 |  sed '/^$/d'
@@ -223,7 +229,10 @@ Restore security modes in two steps: WPA3 Transition to 2.4GHz/5GHz and then WPA
 
   $ R logger -t cram "Stop prplmesh"
 
-  $ R "( /etc/init.d/prplmesh stop ; sleep 2 )  2>&1 > /dev/null"
+  $ R "ba-cli -l X_PRPLWARE-COM_ProcessManager.PrplMesh.Enable=0" | tr -d '\n'
+  0 (no-eol)
+
+  $ sleep 2
   $ R "sed -i 's/use_dataelements_vap_configs=1/use_dataelements_vap_configs=0/g' /opt/prplmesh/config/beerocks_controller.conf"
 
 Disable private vaps:
@@ -250,7 +259,10 @@ Disable private vaps:
 Restart prplmesh:
 
   $ R logger -t cram "Restart prplmesh"
-  $ R "( /etc/init.d/prplmesh gateway_mode ; sleep 2 ) > /tmp/prplmesh-gw-mode.log 2>&1 ; logger -t prplmesh-gateway-mode < /tmp/prplmesh-gw-mode.log"
+  $ R "ba-cli X_PRPLWARE-COM_ProcessManager.PrplMesh.ManagementMode=Multi-AP-Controller-and-Agent"  > /dev/null
+  $ R "ba-cli -l X_PRPLWARE-COM_ProcessManager.PrplMesh.Enable=1" | tr -d '\n'
+  1 (no-eol)
+
   $ R "amx_wait_for X_PRPLWARE-COM_WiFiController.Network.Device.1"
 
   $ R logger -t cram "Test finished!"
