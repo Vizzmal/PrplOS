@@ -8,7 +8,7 @@ description: Build image for prpl Foundation Freedom board
 feeds:
   - name: feed_qca
     uri: https://gitlab.com/prpl-foundation/prplOS/feed-qca.git
-    revision: latest-24.10@a1ef4c15ef907b593e7cf3fd9445a4d878f884a0
+    revision: latest-24.10/ath13.1@792377c2790f08cd9353c5f87737ca38c0860102
 
 packages:
   - ipq95xx
@@ -37,6 +37,18 @@ packages:
   - kmod-qca8xxx-phc
   - kmod-ppp
   - kmod-pppoe
+  - kmod-ath11k
+  - kmod-qca-nss-pppoe-mgr
+  - kmod-qca-nss-gre-mgr
+  - ppecfg
+  - taskset
+  - kmod-qca-nss-ppe-pppoe-mgr
+  - kmod-qca-nss-ppe-gre-mgr
+  - kmod-qca-mdio
+  - kmod-qca-nss-ppe-ath-clients
+  - kmod-qca-wifi-nss-plugins
+  - wifi-scripts
+  - wifi-helper-scripts
 
 diffconfig: |
   CONFIG_TARGET_INITRAMFS_COMPRESSION_LZMA=y
@@ -44,3 +56,8 @@ diffconfig: |
   CONFIG_BUSYBOX_CONFIG_I2CSET=y
   CONFIG_PACKAGE_ATH_DEBUG=y
   # CONFIG_PACKAGE_wififw_mount_script is not set
+  # CONFIG_KERNEL_SWAP is not set
+  CONFIG_PACKAGE_ppecfg=y
+  CONFIG_PACKAGE_libnl-ppe=y
+  CONFIG_PACKAGE_kmod-qseecom=m
+  CONFIG_BUSYBOX_CONFIG_DEVMEM=y
