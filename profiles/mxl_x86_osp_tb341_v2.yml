@@ -11,9 +11,8 @@ description: Build images for the Maxlinear x86 devices - OSP TB341 v2
              please check https://gitlab.com/prpl-foundation/prplos/prplos/-/wikis/MaxLinear-Open-Service-Platform
 feeds:
   - name: intel_x86
-    uri: https://github.com/maxlinear/feed_target_x86.git
-    tracking_branch: updk_9.2.4
-    revision: d7a89cca2f3df8401649945babf40ec6871eacf3
+    uri: https://gitlab.com/prpl-foundation/mirrors/maxlinear/feed_target_x86.git
+    branch: FEAT-29
   - name: rootfs
     uri: https://github.com/maxlinear/rootfs.git
     tracking_branch: updk_9.2.4
@@ -75,9 +74,8 @@ feeds:
     tracking_branch:  updk_9.2.4
     revision: d82b27f1ca167d8735964af7f2676933b615cbf4
   - name: bootloader
-    uri: https://github.com/maxlinear/feed_uboot.git
-    tracking_branch:  updk_9.2.4
-    revision: 31262aca3c3eeeca0e138602c329dc0effd96770
+    uri: https://gitlab.com/prpl-foundation/mirrors/maxlinear/feed_uboot.git
+    branch:  FEAT-29
   - name: dpl
     uri: https://github.com/maxlinear/feed_dpl.git
     tracking_branch:  updk_9.2.4
@@ -94,6 +92,10 @@ feeds:
     uri: https://github.com/maxlinear/feed_system_service.git
     tracking_branch:  updk_9.2.4
     revision: 718bd0bd8f884c1a65a4179c6174c7e2796dbcf8
+  - name: feed_swupdate
+    uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed_swupdate.git
+    branch: dev_FEAT-29
+
 
 packages:
   - efr32-boot-config
@@ -175,6 +177,19 @@ packages:
   - sse_fapi_lgm
   - sse_fapi_lgm-sse_test_app
   - kmod-mcast-helper
+  - swupdate
+  - libubootenv
+  - libblkid
+  - libuuid
+  - libext2fs
+  - libfdisk
+  - imagegenerator
+  - initramfs-generator
+  - blkid
+  - libfdt
+  - fdt-utils
+  - kmod-dm
+  - losetup
 
 diffconfig: |
   CONFIG_DEVEL=y
@@ -200,3 +215,34 @@ diffconfig: |
   CONFIG_BUSYBOX_CONFIG_TFTP=y
   CONFIG_LGM_EIP123_SUPPORT=y
   CONFIG_KERNEL_FTRACE=y
+  CONFIG_IMAGEGENERATOR_BOARD="tb341_wav700"
+  CONFIG_OPENSOURCE_SWUPDATE_EXT_FILESYSTEM=y
+  CONFIG_OPENSOURCE_SWUPDATE_DISKPART_HANDLER=y
+  CONFIG_OPENSOURCE_SWUPDATE_DISKFORMAT_HANDLER=y
+  CONFIG_SAH_LIB_MFG_RO_PART_FILE="/dev/mmc0p13"
+  CONFIG_BUSYBOX_CONFIG_BLKID=y
+  CONFIG_BUSYBOX_CONFIG_BLOCKDEV=y
+  CONFIG_PACKAGE_libblkid=y
+  CONFIG_BUSYBOX_CONFIG_MODPROBE=y
+  CONFIG_EXTERNAL_CPIO=""
+  CONFIG_TARGET_SECURE_INITRAMFS=y
+  CONFIG_TARGET_SECURE_INITRAMFS_COMPRESSION_GZIP=y
+  CONFIG_INITRAMFS_GENERATOR_DEBUG=y
+  CONFIG_INITRAMFS_GENERATOR_FLASH_TYPE_EMMC=y
+  CONFIG_INITRAMFS_GENERATOR_ROOTFS_SIG_PRELOAD=y
+  CONFIG_INITRAMFS_GENERATOR_ROOTFS_SIG_PRELOAD_MANDATORY=y
+  CONFIG_KERNEL_DEVTMPFS=y
+  # CONFIG_TARGET_ROOTFS_INITRAMFS is not set
+  CONFIG_BUSYBOX_CONFIG_LOSETUP=y
+  CONFIG_BUSYBOX_CONFIG_STAT=y
+  CONFIG_BUSYBOX_CONFIG_FEATURE_STAT_FORMAT=y
+  CONFIG_BUSYBOX_CONFIG_FEATURE_STAT_FILESYSTEM=y
+  CONFIG_SAH_LIB_MFG_RO_PART_FILE="/dev/mmcblk0p13"
+  CONFIG_IMAGEGENERATOR=y
+  CONFIG_SAH_LIB_MFG_GLOBAL_SIGNATURE=y
+  CONFIG_SAH_LIB_MFG_GLOBAL_SIGNATURE_PUBLIC_PEM_FILE="/security/smd_pub.pem"
+  CONFIG_SAH_LIB_MFG_SECURE_MFG_KERNEL_KEYRING_SUPPORT=y
+  CONFIG_SAH_LIB_MFG_SECURE_MFG_KERNEL_KEYRING_KEY_NAME="mfg:Kuk"
+  CONFIG_SAH_LIB_MFG_SECURE_MFG_KERNEL_KEYRING_IV_FILE="/rom/security/initramfs/Kuk-aes-iv.hex"
+  CONFIG_SYSREGISTER_RESET_BOOTCOUNT=y
+  CONFIG_SECURESTORE_LABEL="config"
