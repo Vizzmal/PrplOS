@@ -2928,11 +2928,13 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:OptionalRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Password
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Privileged
+  Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RegisterTrustPaths
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RequiredRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RequiredUserRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RetainData
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:URL
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Username
+  Device.SoftwareModules.DeploymentUnit.{i}.Update() input:X_PRPLWARE-COM_AutoMountIPC
   Device.SoftwareModules.DeploymentUnit.{i}.Vendor                                                     proto::timingila
   Device.SoftwareModules.DeploymentUnit.{i}.VendorConfigList                                           proto::timingila
   Device.SoftwareModules.DeploymentUnit.{i}.VendorLogList                                              proto::timingila
@@ -3051,6 +3053,8 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.SoftwareModules.ExecutionUnit.{i}.VendorConfigList                                            proto::timingila
   Device.SoftwareModules.ExecutionUnit.{i}.VendorLogList                                               proto::timingila
   Device.SoftwareModules.ExecutionUnit.{i}.Version                                                     proto::timingila
+  Device.SoftwareModules.ExecutionUnit.{i}.X_PRPLWARE-COM_AutoMountIPC                                 proto::timingila
+  Device.SoftwareModules.ExecutionUnit.{i}.X_PRPLWARE-COM_RegisterTrustPaths                           proto::timingila
   Device.SoftwareModules.ExecutionUnitNumberOfEntries                                                  proto::timingila
   Device.SoftwareModules.InstallDU()                                                                   proto::timingila
   Device.SoftwareModules.InstallDU() input:AllocatedCPUPercent
@@ -3069,12 +3073,14 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.SoftwareModules.InstallDU() input:OptionalRoles
   Device.SoftwareModules.InstallDU() input:Password
   Device.SoftwareModules.InstallDU() input:Privileged
+  Device.SoftwareModules.InstallDU() input:RegisterTrustPaths
   Device.SoftwareModules.InstallDU() input:RequiredRoles
   Device.SoftwareModules.InstallDU() input:RequiredUserRoles
   Device.SoftwareModules.InstallDU() input:Signature
   Device.SoftwareModules.InstallDU() input:URL
   Device.SoftwareModules.InstallDU() input:UUID
   Device.SoftwareModules.InstallDU() input:Username
+  Device.SoftwareModules.InstallDU() input:X_PRPLWARE-COM_AutoMountIPC
   Device.SoftwareModules.LocalManagement.                                                              proto::timingila
   Device.SoftwareModules.LocalManagement.Action.{i}.                                                   proto::timingila
   Device.SoftwareModules.LocalManagement.Action.{i}.Action                                             proto::timingila
@@ -3360,6 +3366,10 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.USB.USBHosts.Host.{i}.USBVersion                                                              proto::tr181-usb
   Device.USB.USBHosts.HostNumberOfEntries                                                              proto::tr181-usb
   Device.USPServices.
+  Device.USPServices.Trust.{i}.
+  Device.USPServices.Trust.{i}.EndpointID
+  Device.USPServices.Trust.{i}.TargetPaths
+  Device.USPServices.TrustNumberOfEntries
   Device.USPServices.USPService.{i}.
   Device.USPServices.USPService.{i}.DataModelPaths
   Device.USPServices.USPService.{i}.EndpointID
@@ -3367,10 +3377,17 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.USPServices.USPService.{i}.Protocol
   Device.USPServices.USPServiceNumberOfEntries
   Device.UnixDomainSockets.
+  Device.UnixDomainSockets.Authentication.{i}.
+  Device.UnixDomainSockets.Authentication.{i}.Enable
+  Device.UnixDomainSockets.Authentication.{i}.EndpointID
+  Device.UnixDomainSockets.Authentication.{i}.Password
+  Device.UnixDomainSockets.AuthenticationNumberOfEntries
   Device.UnixDomainSockets.UnixDomainSocket.{i}.
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Alias
+  Device.UnixDomainSockets.UnixDomainSocket.{i}.AuthRequired
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Mode
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Path
+  Device.UnixDomainSockets.UnixDomainSocket.{i}.RegistrationRestricted
   Device.UnixDomainSockets.UnixDomainSocketNumberOfEntries
   Device.UserInterface.                                                                                proto::tr181-httpaccess
   Device.UserInterface.AvailableLanguages                                                              proto::tr181-httpaccess
@@ -8425,11 +8442,13 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:OptionalRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Password
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Privileged
+  Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RegisterTrustPaths
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RequiredRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RequiredUserRoles
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:RetainData
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:URL
   Device.SoftwareModules.DeploymentUnit.{i}.Update() input:Username
+  Device.SoftwareModules.DeploymentUnit.{i}.Update() input:X_PRPLWARE-COM_AutoMountIPC
   Device.SoftwareModules.DeploymentUnit.{i}.Vendor                                                     proto::timingila
   Device.SoftwareModules.DeploymentUnit.{i}.VendorConfigList                                           proto::timingila
   Device.SoftwareModules.DeploymentUnit.{i}.VendorLogList                                              proto::timingila
@@ -8548,6 +8567,8 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.SoftwareModules.ExecutionUnit.{i}.VendorConfigList                                            proto::timingila
   Device.SoftwareModules.ExecutionUnit.{i}.VendorLogList                                               proto::timingila
   Device.SoftwareModules.ExecutionUnit.{i}.Version                                                     proto::timingila
+  Device.SoftwareModules.ExecutionUnit.{i}.X_PRPLWARE-COM_AutoMountIPC                                 proto::timingila
+  Device.SoftwareModules.ExecutionUnit.{i}.X_PRPLWARE-COM_RegisterTrustPaths                           proto::timingila
   Device.SoftwareModules.ExecutionUnitNumberOfEntries                                                  proto::timingila
   Device.SoftwareModules.InstallDU()                                                                   proto::timingila
   Device.SoftwareModules.InstallDU() input:AllocatedCPUPercent
@@ -8566,12 +8587,14 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.SoftwareModules.InstallDU() input:OptionalRoles
   Device.SoftwareModules.InstallDU() input:Password
   Device.SoftwareModules.InstallDU() input:Privileged
+  Device.SoftwareModules.InstallDU() input:RegisterTrustPaths
   Device.SoftwareModules.InstallDU() input:RequiredRoles
   Device.SoftwareModules.InstallDU() input:RequiredUserRoles
   Device.SoftwareModules.InstallDU() input:Signature
   Device.SoftwareModules.InstallDU() input:URL
   Device.SoftwareModules.InstallDU() input:UUID
   Device.SoftwareModules.InstallDU() input:Username
+  Device.SoftwareModules.InstallDU() input:X_PRPLWARE-COM_AutoMountIPC
   Device.SoftwareModules.LocalManagement.                                                              proto::timingila
   Device.SoftwareModules.LocalManagement.Action.{i}.                                                   proto::timingila
   Device.SoftwareModules.LocalManagement.Action.{i}.Action                                             proto::timingila
@@ -8857,6 +8880,10 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.USB.USBHosts.Host.{i}.USBVersion                                                              proto::tr181-usb
   Device.USB.USBHosts.HostNumberOfEntries                                                              proto::tr181-usb
   Device.USPServices.
+  Device.USPServices.Trust.{i}.
+  Device.USPServices.Trust.{i}.EndpointID
+  Device.USPServices.Trust.{i}.TargetPaths
+  Device.USPServices.TrustNumberOfEntries
   Device.USPServices.USPService.{i}.
   Device.USPServices.USPService.{i}.DataModelPaths
   Device.USPServices.USPService.{i}.EndpointID
@@ -8864,10 +8891,17 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.USPServices.USPService.{i}.Protocol
   Device.USPServices.USPServiceNumberOfEntries
   Device.UnixDomainSockets.
+  Device.UnixDomainSockets.Authentication.{i}.
+  Device.UnixDomainSockets.Authentication.{i}.Enable
+  Device.UnixDomainSockets.Authentication.{i}.EndpointID
+  Device.UnixDomainSockets.Authentication.{i}.Password
+  Device.UnixDomainSockets.AuthenticationNumberOfEntries
   Device.UnixDomainSockets.UnixDomainSocket.{i}.
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Alias
+  Device.UnixDomainSockets.UnixDomainSocket.{i}.AuthRequired
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Mode
   Device.UnixDomainSockets.UnixDomainSocket.{i}.Path
+  Device.UnixDomainSockets.UnixDomainSocket.{i}.RegistrationRestricted
   Device.UnixDomainSockets.UnixDomainSocketNumberOfEntries
   Device.UserInterface.                                                                                proto::tr181-httpaccess
   Device.UserInterface.AvailableLanguages                                                              proto::tr181-httpaccess
