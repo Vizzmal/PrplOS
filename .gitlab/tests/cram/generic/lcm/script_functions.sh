@@ -472,7 +472,11 @@ ctr_set_requested_state() {
 		echo "Missing requestedstate parameter. Cannot set requested state"
 	else
 		duid=$(${CLI_JSON} "SoftwareModules.DeploymentUnit.[ UUID == \"${uuid}\" ].DUID?" | jsonfilter -e @[*].*.DUID)
-		${CLI_JSON} "SoftwareModules.ExecutionUnit.[ EUID == \"${duid}\" ].SetRequestedState(RequestedState = \"${requestedstate}\")"
+		status=$(${CLI_JSON} "SoftwareModules.ExecutionUnit.[ EUID == \"${duid}\" ].Status?" | jsonfilter -e @[*].*.Status)
+		## If requested state is already set, then do nothing
+		if [ "${status}" != "${requestedstate}" ]; then
+			${CLI_JSON} "SoftwareModules.ExecutionUnit.[ EUID == \"${duid}\" ].SetRequestedState(RequestedState = \"${requestedstate}\")"
+		fi
 	fi
 }
 
@@ -974,20 +978,28 @@ remove_user_role() {
 ## well as manually removing critical configurations.
 fake_fw_upgrade() {
     duid=$(${CLI_JSON} "SoftwareModules.DeploymentUnit.[ UUID == \"${DEFAULT_UUID}\" ].DUID?" | jsonfilter -e @[*].*.DUID)
+    uuid=$(${CLI_JSON} "SoftwareModules.DeploymentUnit.[ UUID == \"${DEFAULT_UUID}\" ].UUID?" | jsonfilter -e @[*].*.UUID)
+
+    ## Stop the active container to allow stopping cthulhu without any problem
+    stop_ctr --uuid "${uuid}" >> /dev/null
+
     service cthulhu stop
     service rlyeh stop
     service timingila stop
 
-    # reset the import status for PCM; otherwise, it won't send import data for the Cthulhu registration
-    ba-cli 'PersistentConfiguration.Service.cthulhu_Cthulhu.ImportStatus=None' > /dev/null
+    service obuspa stop
+
     rm -rf /etc/config/cthulhu /etc/config/lxc/"${duid}"
+
+    service obuspa start
+    sleep 20
 
     service rlyeh start
     service cthulhu start
     service timingila start
 
-    sleep 30
-    wait_ctr_up --uuid "${DEFAULT_UUID}"
+    sleep 10
+    start_ctr --uuid "${uuid}" >> /dev/null
 }
 
 get_vendorlogfile_name() {
@@ -1111,3 +1123,20 @@ add_containers_descriptors() {
           \"Privileged\": 1
         }" > /etc/amx/cthulhu/onboard/70a9bf70-9df9-5221-b51b-184c74d022e3.json
 }
+
+cleanup_appdata() {
+	service cthulhu stop
+	while [ -n "$(pidof cthulhu)" ]; do sleep 1; done; sleep 10
+	umount /lcm/cthulhu/data/mounts/generic/applicationdata/mounts/00000000-0000-5000-b000-000000000001/Volume1 > /dev/null
+	umount /lcm/cthulhu/data/mounts/generic/applicationdata/mounts/00000000-0000-5000-b000-000000000001/Volume2 > /dev/null
+	rm -rf /lcm/cthulhu/data/mounts/generic/applicationdata
+	umount /lcm/cthulhu/data/mounts/generic > /dev/null
+	rm -rf /etc/config/cthulhu/*
+	service cthulhu start
+}
+
+debug_obuspa() {
+	obuspa -c get Device.LocalAgent.MTP.[Protocol=="UDS"].UDS.UnixDomainSocketRef
+	usp-cli -lj 'Device.LocalAgent.MTP.[Protocol=="UDS"].UDS.UnixDomainSocketRef?'
+}
+
